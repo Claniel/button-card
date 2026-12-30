@@ -114,7 +114,7 @@ export const getNumberFormatOptions = (
     return { maximumFractionDigits: 0 };
   }
   if (entityState.attributes.step != null) {
-    return { maximumFractionDigits: Math.ceil(Math.log10(1 / entityState.attributes.step)) };
+    return { maximumFractionDigits: Math.max(0, Math.ceil(Math.log10(1 / entityState.attributes.step))) };
   }
   return undefined;
 };
